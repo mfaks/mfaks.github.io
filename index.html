@@ -267,6 +267,105 @@
         white-space: nowrap;
       }
 
+      .panel-stack {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--bg);
+        transition: border-color 150ms ease;
+      }
+
+      .panel:hover {
+        border-color: #cccccc;
+      }
+
+      .panel[open] {
+        border-color: #cccccc;
+      }
+
+      .panel-summary {
+        display: grid;
+        gap: 0.25rem;
+        padding: 0.9rem 1rem;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        transition: background-color 150ms ease;
+      }
+
+      .panel-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .panel-summary:hover {
+        background: var(--surface);
+      }
+
+      .panel-summary:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: -2px;
+        border-radius: 2px;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .panel-title {
+        font-size: 0.98rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .panel-meta {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.65rem;
+        font-size: 0.82rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+
+      .panel-toggle {
+        display: inline-block;
+        width: 0.75rem;
+        text-align: center;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .panel-toggle::before {
+        content: "+";
+      }
+
+      .panel[open] .panel-toggle::before {
+        content: "\2212";
+      }
+
+      .panel-preview {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .panel[open] .panel-preview {
+        display: none;
+      }
+
+      .panel-body {
+        padding: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
       .project-item {
         padding-block: 0.95rem;
         border-bottom: 1px solid var(--line);
@@ -283,7 +382,7 @@
 
       .project-title {
         margin: 0;
-        font-size: 0.98rem;
+        font-size: 0.96rem;
         font-weight: 500;
         color: var(--ink);
       }
@@ -358,7 +457,7 @@
 
           <div class="intro-copy">
             <p>
-              I'm a Cybersecurity Architect in RTX's Digital Leadership Development Program,
+              I am a Cybersecurity Architect in RTX's Digital Leadership Development Program,
               working across software, AI, and security.
             </p>
             <p>
@@ -396,12 +495,26 @@
             <li class="exp-item">
               <div class="exp-header">
                 <p class="exp-role">
+                  Student Software Developer <span class="exp-company">&middot; <a href="https://speedgolf.oregonstate.edu/speedgolf-technology-and-analytics-lab-stal" target="_blank" rel="noreferrer">STAL, Oregon State University</a></span>
+                </p>
+                <span class="date">Jan 2025 &ndash; Dec 2025</span>
+              </div>
+              <p class="exp-summary">
+                Built concurrent tournament scoring APIs and a live leaderboard for
+                <a href="https://speedscore.org/login" target="_blank" rel="noreferrer">SpeedScore</a>,
+                supporting worldwide Speedgolf competitions.
+              </p>
+            </li>
+
+            <li class="exp-item">
+              <div class="exp-header">
+                <p class="exp-role">
                   Software Engineering Intern <span class="exp-company">&middot; <a href="https://www.deloitte.com/us/en.html" target="_blank" rel="noreferrer">Deloitte</a></span>
                 </p>
                 <span class="date">Jun 2025 &ndash; Aug 2025</span>
               </div>
               <p class="exp-summary">
-                Built a RAG onboarding prototype with tailored Q&amp;A, quizzes, and source
+                Built a RAG onboarding application with tailored Q&amp;A, quizzes, and source
                 verification.
               </p>
             </li>
@@ -457,46 +570,88 @@
 
         <section id="projects" aria-labelledby="projects-heading">
           <h2 class="section-heading" id="projects-heading">Projects</h2>
-          <ul class="list">
-            <li class="project-item">
-              <p class="project-title">Postgres Contextual RAG Benchmark</p>
-              <p class="project-desc">
-                Evaluated contextual retrieval, hybrid search, and reranking inside stock
-                PostgreSQL to measure recall, latency, and API cost tradeoffs.
-              </p>
-            </li>
-            <li class="project-item">
-              <p class="project-title">Decision Model Threat Detection Benchmark</p>
-              <p class="project-desc">
-                Benchmarked hosted and local decision models against explicit rules and prompt
-                injections on simulated network security logs.
-              </p>
-            </li>
-            <li class="project-item">
-              <p class="project-title">
-                <a href="https://github.com/mfaks/protobuf-vs-flatbuffers-bench" target="_blank" rel="noreferrer">Telemetry Serialization Benchmark</a>
-              </p>
-              <p class="project-desc">
-                Compared FlatBuffers and Protobuf on AWS across read speed, encoding cost, and
-                payload size, then profiled allocation bottlenecks.
-              </p>
-            </li>
-            <li class="project-item">
-              <p class="project-title">
-                <a href="https://speedscore.org/login" target="_blank" rel="noreferrer">SpeedScore</a>
-              </p>
-              <p class="project-desc">
-                Built concurrent tournament scoring APIs and a live leaderboard for worldwide
-                Speedgolf competitions as part of Oregon State's
-                <a href="https://speedgolf.oregonstate.edu/speedgolf-technology-and-analytics-lab-stal" target="_blank" rel="noreferrer">Speedgolf Technology and Analytics Lab (STAL)</a>.
-              </p>
-            </li>
-          </ul>
+          <div class="panel-stack">
+            <details class="panel">
+              <summary class="panel-summary">
+                <span class="panel-head">
+                  <span class="panel-title">Applied AI</span>
+                  <span class="panel-meta">
+                    <span>2 projects</span>
+                    <span class="panel-toggle" aria-hidden="true"></span>
+                  </span>
+                </span>
+                <span class="panel-preview">
+                  Postgres Contextual RAG Benchmark &middot; Decision Model Threat Detection Benchmark
+                </span>
+              </summary>
+              <div class="panel-body">
+                <ul class="list">
+                  <li class="project-item">
+                    <p class="project-title">Postgres Contextual RAG Benchmark</p>
+                    <p class="project-desc">
+                      Evaluated contextual retrieval, hybrid search, and reranking inside stock
+                      PostgreSQL to measure recall, latency, and API cost tradeoffs.
+                    </p>
+                  </li>
+                  <li class="project-item">
+                    <p class="project-title">Decision Model Threat Detection Benchmark</p>
+                    <p class="project-desc">
+                      Benchmarked hosted and local decision models against explicit rules and prompt
+                      injections on simulated network security logs.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="panel">
+              <summary class="panel-summary">
+                <span class="panel-head">
+                  <span class="panel-title">Systems</span>
+                  <span class="panel-meta">
+                    <span>1 project</span>
+                    <span class="panel-toggle" aria-hidden="true"></span>
+                  </span>
+                </span>
+                <span class="panel-preview">
+                  Telemetry Serialization Benchmark
+                </span>
+              </summary>
+              <div class="panel-body">
+                <ul class="list">
+                  <li class="project-item">
+                    <p class="project-title">
+                      <a href="https://github.com/mfaks/protobuf-vs-flatbuffers-bench" target="_blank" rel="noreferrer">Telemetry Serialization Benchmark</a>
+                    </p>
+                    <p class="project-desc">
+                      Compared FlatBuffers and Protobuf on AWS across read speed, encoding cost, and
+                      payload size, then profiled allocation bottlenecks.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
         </section>
 
         <section id="writing" aria-labelledby="writing-heading">
           <h2 class="section-heading" id="writing-heading">Writing</h2>
-          <p class="writing-empty">Notes coming soon.</p>
+          <div class="panel-stack">
+            <details class="panel">
+              <summary class="panel-summary">
+                <span class="panel-head">
+                  <span class="panel-title">Writeups</span>
+                  <span class="panel-meta">
+                    <span>Coming soon</span>
+                    <span class="panel-toggle" aria-hidden="true"></span>
+                  </span>
+                </span>
+              </summary>
+              <div class="panel-body">
+                <p class="writing-empty">Notes coming soon.</p>
+              </div>
+            </details>
+          </div>
         </section>
       </main>
 
