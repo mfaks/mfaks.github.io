@@ -380,6 +380,14 @@
         border-bottom: 0;
       }
 
+      .project-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.2rem 1rem;
+      }
+
       .project-title {
         margin: 0;
         font-size: 0.96rem;
@@ -387,8 +395,13 @@
         color: var(--ink);
       }
 
+      .project-stack {
+        font-size: 0.8rem;
+        color: var(--subtle);
+      }
+
       .project-desc {
-        margin: 0.25rem 0 0;
+        margin: 0.35rem 0 0;
         font-size: 0.9rem;
         color: var(--muted);
         max-width: 62ch;
@@ -500,9 +513,10 @@
                 <span class="date">Jan 2025 &ndash; Dec 2025</span>
               </div>
               <p class="exp-summary">
-                Built concurrent tournament scoring APIs and a live leaderboard for
-                <a href="https://speedscore.org/login" target="_blank" rel="noreferrer">SpeedScore</a>,
-                supporting worldwide Speedgolf competitions.
+                Built REST APIs to handle concurrent tournament scoring and power a live
+                leaderboard on
+                <a href="https://speedscore.org/login" target="_blank" rel="noreferrer">SpeedScore</a>
+                for worldwide Speedgolf competitions.
               </p>
             </li>
 
@@ -587,16 +601,26 @@
               <div class="panel-body">
                 <ul class="list">
                   <li class="project-item">
-                    <p class="project-title">Postgres Contextual RAG Benchmark</p>
+                    <div class="project-header">
+                      <p class="project-title">
+                        <a href="https://github.com/mfaks/postgres-rag-retrieval-bench" target="_blank" rel="noreferrer">Postgres Contextual RAG Benchmark</a>
+                      </p>
+                      <span class="project-stack">Python, SQL, NumPy, Docker, PostgreSQL, pgvector, pytest</span>
+                    </div>
                     <p class="project-desc">
-                      Evaluated contextual retrieval, hybrid search, and reranking inside stock
-                      PostgreSQL to measure recall, latency, and API cost tradeoffs.
+                      Evaluated contextual retrieval, hybrid search, and reranking in stock
+                      PostgreSQL with pgvector across recall, latency, and API cost.
                     </p>
                   </li>
                   <li class="project-item">
-                    <p class="project-title">Decision Model Threat Detection Benchmark</p>
+                    <div class="project-header">
+                      <p class="project-title">
+                        <a href="https://github.com/mfaks/decision-model-log-triage" target="_blank" rel="noreferrer">Decision Model Threat Detection Benchmark</a>
+                      </p>
+                      <span class="project-stack">Python, Hugging Face, Jev, matplotlib, ruff</span>
+                    </div>
                     <p class="project-desc">
-                      Benchmarked hosted and local decision models against explicit rules and prompt
+                      Benchmarked hosted and local decision models against plain rules and prompt
                       injections on simulated network security logs.
                     </p>
                   </li>
@@ -620,12 +644,15 @@
               <div class="panel-body">
                 <ul class="list">
                   <li class="project-item">
-                    <p class="project-title">
-                      <a href="https://github.com/mfaks/protobuf-vs-flatbuffers-bench" target="_blank" rel="noreferrer">Telemetry Serialization Benchmark</a>
-                    </p>
+                    <div class="project-header">
+                      <p class="project-title">
+                        <a href="https://github.com/mfaks/protobuf-vs-flatbuffers-bench" target="_blank" rel="noreferrer">Telemetry Serialization Benchmark</a>
+                      </p>
+                      <span class="project-stack">C++, Protobuf, FlatBuffers, AWS, CMake, Linux perf, Valgrind</span>
+                    </div>
                     <p class="project-desc">
-                      Compared FlatBuffers and Protobuf on AWS across read speed, encoding cost, and
-                      payload size, then profiled allocation bottlenecks.
+                      Benchmarked FlatBuffers and Protobuf in C++ on AWS across read latency,
+                      payload size, and heap allocation bottlenecks.
                     </p>
                   </li>
                 </ul>
